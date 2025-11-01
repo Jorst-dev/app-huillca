@@ -1,5 +1,5 @@
 <footer class="mt-5">
-    <div class="text-center text-white py-4" style="background: linear-gradient(135deg, #2CD0F5 0%, #1BA5C9 100%);">
+    <div class="text-center text-white py-4" style="background: linear-gradient(135deg, #000000ff 0%, #2d5e6aff 100%);">
         <div class="container">
             <p class="mb-2 fw-semibold">
                 <i class="bi bi-code-slash me-2"></i>

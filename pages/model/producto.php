@@ -4,7 +4,6 @@
         public $producto;
         public $costo;
         public $ganancia;
-        public $precio;
         public $stock;
         public $categoria;
         public $presentacion;

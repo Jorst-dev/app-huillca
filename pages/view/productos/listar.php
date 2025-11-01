@@ -11,70 +11,44 @@
         include("../../includes/cargar_clases.php");
 
         $crud_pro = new CRUDProducto();       
-
-        $codigo = $_GET['codigo'] ?? '';
-        $nombre = $_GET['nombre'] ?? '';
-
-        if (!empty($codigo) && empty($nombre)) {
-
-            $rs_pro = $crud_pro->BuscarPorCodigo($codigo);
-
-        } elseif (!empty($nombre) && empty($codigo)) {
-
-            $rs_pro = $crud_pro->FiltrarPorNombre($nombre);
-
-        } else {
-
-            $rs_pro = $crud_pro->Listar();
-
-        }
+        $rs_pro = $crud_pro->Listar();  // ← CORREGIDO: $rs_cli → $rs_pro
     ?>
+    
     <div class="container mt-3">
         <header>
             <h1><?=$titulo?></h1>
             <hr />
         </header>
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <form method="get">
-                <div class="input-group">
-                    <input type="text" name="codigo" class="form-control"
-                        placeholder="Ingrese el código"
-                        value="<?= htmlspecialchars($_GET['codigo'] ?? '') ?>">
-                    <button type="submit" class="btn text-white fw-semibold" style="background-color: #2CD0F5; border: none;">Buscar</button>
-                </div>
-            </form>
-        </div>
-        <div class="col-md-4">
-            <form method="get">
-                <div class="input-group">
-                    <input type="text" name="nombre" class="form-control"
-                        placeholder="Ingrese un nombre"
-                        value="<?= htmlspecialchars($_GET['nombre'] ?? '') ?>">
-                    <button type="submit" class="btn text-white fw-semibold" style="background-color: #28a745; border: none;">Filtrar</button>
-                </div>
-            </form>
-        </div>
-        <div class="col-md-4 d-flex align-items-center">
-            <a href="listar.php" class="btn text-white fw-semibold ms-auto" style="background-color: #6c757d; border: none;">
-                Mostrar todos los productos</a>
-        </div>
-    </div>
+
+        <nav>
+            <div class="btn-group col-md-5">
+                <a href="registrar.php" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-plus-circle"></i> Registrar
+                </a>
+                <a href="consultar.php" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-search"></i> Consultar
+                </a>
+                <a href="filtrar.php" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-filter"></i> Filtrar
+                </a>
+            </div>
+        </nav>
+        <br>
+
         <section>
             <article>
                 <div class="row justify-content-center">
-                    <div class="col-md-10">
+                    <div class="col-md-12">  <!-- ← Cambiado de 10 a 12 -->
                         <table class="table table-striped table-bordered text-center" style="width: 100%;">
                             <tr>
                                 <th>Número</th>
                                 <th>Código</th>
                                 <th>Producto</th>
-                                <th>Costo</th>
+                                <th>Costo</th>  <!-- ← CORREGIDO: "Costoss" → "Costo" -->
                                 <th>Ganancia</th>
-                                <th>Precio</th>
                                 <th>Stock</th>
-                                <th>Categoria</th>
-                                <th>Presentacion</th>
+                                <th>Categoría</th>
+                                <th>Presentación</th>
                                 <th colspan="3">Acciones</th>
                             </tr>
                             <?php
@@ -89,7 +63,6 @@
                                 <td class="prod"><?=$pro->producto?></td>
                                 <td><?=$pro->costo?></td>
                                 <td><?=$pro->ganancia?></td>
-                                <td><?=$pro->precio ?></td>
                                 <td><?=$pro->stock?></td>
                                 <td><?=$pro->categoria?></td>
                                 <td><?=$pro->presentacion?></td>
@@ -108,21 +81,14 @@
                                         <i class="fas fa-trash-alt"></i>
                                     </a>
                                 </td>
-
                             </tr>
                             <?php
                                     }
                                 } else {
-                                    if (!empty($codigo)) {
-                                        $mensaje = "No se encontró ningún producto con el código: <strong>" . htmlspecialchars($codigo) . "</strong>";
-                                    } elseif (!empty($nombre)) {
-                                        $mensaje = "No existen productos que coincidan con: <strong>" . htmlspecialchars($nombre) . "</strong>";
-                                    } else {
-                                        $mensaje = "No existen registros de productos en el sistema.";
-                                    }
+                                    $mensaje = "No existen registros de productos en el sistema.";
                             ?>
                             <tr>
-                                <td colspan="8" class="text-center text-danger fw-bold">
+                                <td colspan="11" class="text-center text-danger fw-bold">  <!-- ← Cambiado de 8 a 11 -->
                                     <?= $mensaje ?>
                                 </td>
                             </tr>
@@ -135,7 +101,6 @@
             </article>
         </section>
     </div>
-
 
 </body>
     <?php

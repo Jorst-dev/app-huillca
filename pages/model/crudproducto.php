@@ -55,10 +55,10 @@
         public function MostrarProductoPorCodigo($cod_prod) {
             $arr = null;
             $cn = $this->Conectar();
-            $sql = "call sp_mostrar_por_codigo(:cod_prod);";
+            $sql = "call sp_mostrar_producto_por_codigo(:cod_prod);";
             
             $sentencia = $cn->prepare($sql);
-            $sentencia->bindParam("cod_prod", $cod_prod, PDO::PARAM_STR, 10);
+            $sentencia->bindParam(":cod_prod", $cod_prod, PDO::PARAM_STR, 10);
             $sentencia->execute();
             
             $nr = $sentencia->rowCount();
@@ -93,4 +93,32 @@
             echo json_encode($arr);
 
         }
+
+
+            public function RegistrarProducto($codigo, $producto, $costo, $ganancia, $stock, $categoria, $presentacion) {
+        try {
+            $cn = $this->Conectar();
+            
+            
+            $sql = "CALL sp_insertar_producto(:codigo, :producto, :costo, :ganancia, :stock, :categoria, :presentacion)";
+            
+            $sentencia = $cn->prepare($sql);
+            $sentencia->bindParam(":codigo", $codigo);
+            $sentencia->bindParam(":producto", $producto);
+            $sentencia->bindParam(":costo", $costo);
+            $sentencia->bindParam(":ganancia", $ganancia);
+            $sentencia->bindParam(":stock", $stock);
+            $sentencia->bindParam(":categoria", $categoria);
+            $sentencia->bindParam(":presentacion", $presentacion);
+            
+            $resultado = $sentencia->execute();
+            $cn = null;
+            
+            return $resultado;
+            
+        } catch (PDOException $e) {
+            echo "Error al registrar producto: " . $e->getMessage();
+            return false;
+        }
     }
+}

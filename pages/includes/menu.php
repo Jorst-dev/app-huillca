@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background: linear-gradient(135deg, #2CD0F5 0%, #1BA5C9 100%);">
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background: linear-gradient(135deg, #000000ff 0%, #2d5e6aff 100%);">
   <div class="container-fluid px-3 px-lg-4">
     <a class="navbar-brand fw-bold fs-4">
       <i class="bi bi-mortarboard-fill me-2"></i>SENATI
